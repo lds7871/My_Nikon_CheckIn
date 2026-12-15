@@ -25,10 +25,13 @@
 手机号=138xxxxxxxx
 密码=your_password
 无头模式=T
-等待时间(毫秒)=0
+基础等待时间=0
+评论回复链接=https://my.nikon.com.cn/post/detail/XXXXXX
 ```
 
 > `无头模式` 设为 `F` 可看到浏览器操作过程，方便调试。
+
+> `评论回复链接` 指定要评论的帖子 URL，留空或不配置时跳过评论流程。
 
 > 首次运行会自动下载 Playwright 浏览器依赖（`playwright install chromium`）。
 
@@ -41,7 +44,7 @@
 
 | 依赖 | 版本要求 |
 |------|---------|
-| **OS** | Windows 11（推荐） |
+| **OS** | Windows 11（推荐）/ Linux /MacOS |
 | **浏览器** | Google Chrome 或 Microsoft Edge（自动检测） |
 
 > 项目会自动检测本地的 Chrome / Edge 浏览器，无需手动配置驱动路径。
@@ -63,6 +66,7 @@ dotnet publish -c Release
 
 ## 更新日志
 
+- **
 - **2026-07-07**: 重写为.NET 10，支持exe运行
 - **2026-05-10**: 更新 Edge 浏览器驱动版本
 - **2026-04-08**: 官网任务适配更新，增加了点赞次数

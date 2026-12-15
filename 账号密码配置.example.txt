@@ -2,3 +2,4 @@
 密码=your_password
 无头模式=F
 基础等待时间=1
+评论回复链接=https://my.nikon.com.cn/post/detail/XXXXXX

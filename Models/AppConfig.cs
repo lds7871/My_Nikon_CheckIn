@@ -17,6 +17,9 @@ public class AppConfig
   /// <summary>基础等待时间（毫秒）</summary>
   public long BaseWaitTimeMs { get; set; } = 0;
 
+  /// <summary>评论回复链接（要评论的帖子 URL），为空时跳过评论流程</summary>
+  public string CommentReplyUrl { get; set; } = string.Empty;
+
   /// <summary>
   /// 从配置文件加载配置
   /// </summary>
@@ -54,6 +57,9 @@ public class AppConfig
         case "基础等待时间":
           if (long.TryParse(value, out var waitTime))
             config.BaseWaitTimeMs = waitTime;
+          break;
+        case "评论回复链接":
+          config.CommentReplyUrl = value;
           break;
       }
     }

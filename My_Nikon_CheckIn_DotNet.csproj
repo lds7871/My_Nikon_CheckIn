@@ -8,12 +8,17 @@
     <RootNamespace>NikonCheckIn</RootNamespace>
     <AssemblyName>NikonCheckIn</AssemblyName>
 
-    <!-- 独立打包配置 -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <!-- 独立打包配置：仅 Windows 默认启用，保证 Linux/macOS 下 dotnet run 以框架依赖方式直接运行；
+       在其他平台交叉打包 Windows 可执行文件时显式指定：
+       dotnet publish -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true -->
+  <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
-    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>

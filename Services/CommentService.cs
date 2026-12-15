@@ -11,7 +11,6 @@ public class CommentService
 {
   private readonly ILogger<CommentService> _logger;
   private readonly Models.AppConfig _config;
-  private const string PostUrl = "https://my.nikon.com.cn/post/detail/833001";
 
   public CommentService(ILogger<CommentService> logger, Models.AppConfig config)
   {
@@ -24,11 +23,17 @@ public class CommentService
   /// </summary>
   public async Task DoCommentAsync(IPage page)
   {
+    if (string.IsNullOrWhiteSpace(_config.CommentReplyUrl))
+    {
+      _logger.LogInformation("未配置「评论回复链接」，跳过评论流程");
+      return;
+    }
+
     _logger.LogInformation("开始评论流程...");
 
-    // 跳转到指定URL
-    await page.GotoAsync(PostUrl);
-    _logger.LogInformation("已跳转到 {Url}", PostUrl);
+    // 跳转到配置文件中「评论回复链接」指定的URL
+    await page.GotoAsync(_config.CommentReplyUrl);
+    _logger.LogInformation("已跳转到 {Url}", _config.CommentReplyUrl);
 
     await LoginService.WaitForPageLoadedAsync(page);
     _logger.LogInformation("页面加载完成");
