@@ -13,12 +13,15 @@
 
   <!-- 独立打包配置：仅 Windows 默认启用，保证 Linux/macOS 下 dotnet run 以框架依赖方式直接运行；
        在其他平台交叉打包 Windows 可执行文件时显式指定：
-       dotnet publish -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true -->
+       dotnet publish -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true
+       注意：不要加 IncludeNativeLibrariesForSelfExtract——它会把 .playwright 里的
+       node 驱动（约 80~115MB）当作本机库嵌入单文件，而运行时只认 exe 旁的物理
+       .playwright 目录，嵌入部分纯属死重量。发布后需将 .playwright/node/<平台>
+       与 .playwright/package 复制到 exe 同目录（详见 README）。 -->
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,7 +31,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="账号密码配置.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 开发时本地运行需要；发布包中排除真实配置（含账号密码），改为附带示例模板 -->
+    <None Update="账号密码配置.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <None Update="账号密码配置.example.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
