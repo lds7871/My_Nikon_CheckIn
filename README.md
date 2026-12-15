@@ -1,4 +1,4 @@
-# my.nikon.com.cn 网站自动签到脚本 — .NET 10
+# my.nikon.com.cn 网站自动签到脚本 
 
 ## 项目概述
 
@@ -9,7 +9,9 @@
 -  **分享获取曝光** — 因网站原因此功能无法使用，未开启
 -  **发表评论** — 说出你的想法
 
-<img src="说明.png" width="600" />
+<div align="center">
+<img src="说明.png" width="400" />
+</div>
 
 > **技术栈**: .NET 10 · Microsoft Playwright · 依赖注入 · 结构化日志
 
@@ -33,28 +35,25 @@
 
 > `评论回复链接` 指定要评论的帖子 URL，留空或不配置时跳过评论流程。
 
-> 首次运行会自动下载 Playwright 浏览器依赖（`playwright install chromium`）。
+> 首次运行（源码构建的话）会自动下载 Playwright 浏览器依赖（`playwright install chromium`）。
 
 ## 常见问题
 > 卡在`已点击确认按钮`通常为密码错误
 > 卡在或报错`登录完成，执行 CheckIn 流程...`几步通常为网络问题，请适当增加基础等待时间。单位ms
-> 无头模式左上方有窗口为正常现象
 
 ## 运行环境
 
 | 依赖 | 版本要求 |
 |------|---------|
-| **OS** | Windows 11（推荐）/ Linux /MacOS |
-| **浏览器** | Google Chrome 或 Microsoft Edge（自动检测） |
+| **OS** | Windows 11/ Linux / MacOS（理论支持） |
+| **浏览器** | Google Chrome 或 Microsoft Edge（推荐） |
 
 > 项目会自动检测本地的 Chrome / Edge 浏览器，无需手动配置驱动路径。
 
 ## 注意事项
 
 1. **预先设置**：访问 https://my.nikon.com.cn/user/setting → 接受弹窗信息 → 全部关闭
-2. **浏览器兼容**：首次运行时 Playwright 会自动下载内置 Chromium 作为兜底，但使用本地 Chrome/Edge 体验最佳
-3. **登录及安全性**：项目需要您自行配置手机号与密码，源码不会收集任何用户数据，请放心使用
-4. **左上角**：运行时无头模式左上角仍会有一个小窗口，属于 Playwright 特性
+2. **登录及安全性**：项目需要您自行配置手机号与密码，源码不会收集任何用户数据，请放心使用
 
 ## 发布独立包
 
